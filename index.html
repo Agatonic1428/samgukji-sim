@@ -2335,10 +2335,18 @@
       }
     ];
 
-    const STORAGE_KEY = "samgukji_cheonha_sim_v91";
+    const STORAGE_KEY = "samgukji_cheonha_sim_v92";
     const USER_OWNED_KEY = "samgukji_user_owned_persist_v1";
 
     const UPDATE_LOGS = [
+      {
+        version: "v1.86",
+        date: "2026-11-29",
+        title: "전법 대체 추천 레이아웃 3순위까지 확장",
+        items: [
+          "미보유 전법 대체 추천 툴팁(1~5군·티어표·공존덱)과 시안 [대체] 전법 안내 툴팁 모두 기존 1·2순위에서 1·2·3순위 대안까지 표시하도록 확장"
+        ]
+      },
       {
         version: "v1.85",
         date: "2026-11-29",
@@ -7813,10 +7821,18 @@
                                           ${(rep.best.desc || skDesc) ? `<span class="block text-[10px] text-slate-400 mt-1 pt-1 border-t border-slate-800/80 leading-snug">${rep.best.desc || skDesc}</span>` : ""}
                                         </span>
                                         ${rep.second ? `
-                                          <span class="block px-2 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70">
+                                          <span class="block px-2 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70 ${rep.third ? "mb-1" : ""}">
                                             <span class="flex items-center justify-between gap-1 text-[10px] font-semibold text-slate-200">
                                               <span>2순위 대안: ${rep.second.name}</span>
                                               <span class="text-amber-300">승률 ${rep.second.sim.winRate}% · 잔여 ${rep.second.sim.avgRemain.toLocaleString()}</span>
+                                            </span>
+                                          </span>
+                                        ` : ""}
+                                        ${rep.third ? `
+                                          <span class="block px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+                                            <span class="flex items-center justify-between gap-1 text-[10px] font-semibold text-slate-300">
+                                              <span>3순위 대안: ${rep.third.name}</span>
+                                              <span class="text-slate-300">승률 ${rep.third.sim.winRate}% · 잔여 ${rep.third.sim.avgRemain.toLocaleString()}</span>
                                             </span>
                                           </span>
                                         ` : ""}
@@ -7979,6 +7995,7 @@
 
             const best = tested[0];
             const second = tested[1];
+            const third = tested[2];
             const cmpTxt = second
               ? ` (차순위 [${second.name}] 잔여 ${second.sim.avgRemain.toLocaleString()} 대비 우위)`
               : "";
@@ -7993,7 +8010,8 @@
               roleLabel,
               oppSummary,
               best: { name: best.name, sim: best.sim, desc: state.skills.find(x => x.name === best.name)?.desc || "" },
-              second: second ? { name: second.name, sim: second.sim } : null
+              second: second ? { name: second.name, sim: second.sim } : null,
+              third: third ? { name: third.name, sim: third.sim } : null
             };
           };
 
@@ -8035,7 +8053,7 @@
                     if (sub) {
                       resolvedSk.push(sub.name);
                       candidateSkills.add(sub.name);
-                      replacedMap[sub.name] = { orig: sk, reason: sub.reason, causeTxt: sub.causeTxt, memberName: sub.memberName, roleLabel: sub.roleLabel, oppSummary: sub.oppSummary, best: sub.best, second: sub.second };
+                      replacedMap[sub.name] = { orig: sk, reason: sub.reason, causeTxt: sub.causeTxt, memberName: sub.memberName, roleLabel: sub.roleLabel, oppSummary: sub.oppSummary, best: sub.best, second: sub.second, third: sub.third };
                       swappedNotes.push(`${m.name}: ${sk}→${sub.name}(${state.ownedSkillsOnlyFilter ? "보유 대체" : "중복 대체"})`);
                     } else {
                       skillConflict = true;
@@ -9236,7 +9254,7 @@
         roleLabel,
         origSkillName,
         oppSummary: tested[0]?.sim?.oppNames?.length ? tested[0].sim.oppNames.join("·") : "주요 티어덱",
-        top: tested.slice(0, 2),
+        top: tested.slice(0, 3),
         fallbackAll
       };
       _missingSkillSimCache.set(cacheKey, result);
@@ -9272,6 +9290,7 @@
         }
         const best = rec.top[0];
         const second = rec.top[1];
+        const third = rec.top[2];
         bodyEl.innerHTML = `
           <span class="block text-[10px] text-slate-400 mb-1.5 leading-snug">
             ${rec.memberName}(${rec.roleLabel}) 기준 상위 티어덱 4종(${rec.oppSummary}) 모의 전투 결과${rec.fallbackAll ? " · 보유 전법 미체크로 전체 기준" : ""}
@@ -9285,10 +9304,18 @@
             ${best.desc ? `<span class="block text-[10px] text-slate-400 mt-1 pt-1 border-t border-slate-800/80 leading-snug">${best.desc}</span>` : ""}
           </span>
           ${second ? `
-            <span class="block px-2 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70">
+            <span class="block px-2 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/70 ${third ? "mb-1" : ""}">
               <span class="flex items-center justify-between gap-1 text-[10px] font-semibold text-slate-200">
                 <span>2순위 대안: ${second.name}</span>
                 <span class="text-amber-300">승률 ${second.sim.winRate}% · 잔여 ${second.sim.avgRemain.toLocaleString()}</span>
+              </span>
+            </span>
+          ` : ""}
+          ${third ? `
+            <span class="block px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
+              <span class="flex items-center justify-between gap-1 text-[10px] font-semibold text-slate-300">
+                <span>3순위 대안: ${third.name}</span>
+                <span class="text-slate-300">승률 ${third.sim.winRate}% · 잔여 ${third.sim.avgRemain.toLocaleString()}</span>
               </span>
             </span>
           ` : ""}
