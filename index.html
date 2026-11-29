@@ -955,7 +955,7 @@
       { id: "nambang_blade", name: "남방의 칼날", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "병기 피해를 줄 때 목표가 속성 감소 상태 보유 시 40% 확률로 회심 발동 및 피해의 25%(무력 영향)만큼 병력이 가장 낮은 아군 회복. 매 턴 행동 시 랜덤 적군 2명의 무력·통솔 20(무력 영향) 탈취 후 적군 전체에 90% 병기 피해(병력 차이 영향)." },
       { id: "yeonjeon", name: "연전연승", type: "패시브", tag: "문무", rate: 100, level: 10, desc: "병기 피해를 준 후 무력 +16(최대 8중첩). 책략 피해를 준 후 지력 +16(최대 8중첩)." },
       { id: "sharp_insight", name: "예리한 통찰", type: "패시브", tag: "보조", rate: 100, level: 10, desc: "자신의 관통 16% 증가, 주는 피해 35% 증가." },
-      { id: "nambang_guard", name: "남방 수호", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "아군 전체 받는 병기 피해 8.24%(통솔 영향, 이족 50% 추가) 감소. 적군이 고유 전법의 속성 감소 상태를 받은 후 36.05%(통솔 영향) 확률로 무력이 가장 높은 아군이 해당 적군에게 92.7% 병기 피해(이족이면 병력 차이 영향 추가)." },
+      { id: "nambang_guard", name: "남방 수호", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "아군 전체 받는 병기 피해 8%(통솔 영향, 이족 50% 추가) 감소. 적군이 고유 전법의 속성 감소 상태를 받은 후 35%(통솔 영향) 확률로 무력이 가장 높은 아군이 해당 적군에게 90% 병기 피해(이족이면 병력 차이 영향 추가)." },
       { id: "bobowiyeong", name: "보보위영", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "매 턴 시작 시 60% 확률(매 턴 +10.3%)로 1턴 동안 자신과 랜덤 우군 1명이 받는 피해 24.72%(통솔 영향) 감소. 무장마다 개별 판정." },
       { id: "geumseong", name: "금성의 철벽", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "턴 시작 시 전체 아군이 80% 확률(매 턴 -8%)로 방어 1스택 획득 (방어: 받는 피해 70%~90% 감소, 최대 2스택)." },
       { id: "seongun", name: "성운 대열", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "전체 아군 받는 책략 피해 10%(지력 영향, 자신 30% 추가) 감소. 진형 보너스 70%(지력 영향) 증가 및 진형 유형별 기국 버프 부여 (단일 전열: 전열 받는 피해 12%↓·피격률 85% / 이중 전열: 통솔 최저 아군이 전열 피해 20%↑ 및 매 턴 행동 시 랜덤 적 1~2명에게 160% 피해 / 삼중 전열: 매 턴 종료 시 지력 최고 아군이 적 전체에 60% 책략 피해)." },
@@ -963,20 +963,20 @@
       { id: "gongseonggye", name: "공성계", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "전투 시작 후 3턴까지 적군과 아군 전체의 액티브 전법 발동률 12.36%(지력 영향) 감소. 4번째 턴 시작 시 지력 최고 아군 책략 피해 18.54% 증가, 지력 최저 아군 받는 책략 피해 18.54% 감소." },
       { id: "pilsa", name: "필사의 돌격", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "3번째, 5번째 턴 행동 시 2턴 동안 전체 적군의 통솔과 지력을 30(무력 영향) 감소시키고 340% 병기 피해." },
       { id: "chanran", name: "찬란한 위명", type: "액티브", tag: "병기", rate: 50, level: 10, desc: "2턴 동안 자신의 회유 30% 증가 후 랜덤 적군 2명에게 220% 병기 피해." },
-      { id: "apdo", name: "압도적 승리", type: "액티브", tag: "병기", rate: 55, level: 9, desc: "통솔이 가장 낮은 적군 단일 목표에게 207.78%(10Lv: 220%) 병기 피해 및 2턴 군량 고갈(회복 70%↓) 부여. 이미 군량 고갈 보유 시 추가로 75.56%(10Lv: 80%) 병기 피해." },
+      { id: "apdo", name: "압도적 승리", type: "액티브", tag: "병기", rate: 55, level: 10, desc: "통솔이 가장 낮은 적군 단일 목표에게 220% 병기 피해 및 2턴 군량 고갈(회복 70%↓) 부여. 이미 군량 고갈 보유 시 추가로 80% 병기 피해." },
       { id: "chimchak", name: "침착한 지휘", type: "패시브", tag: "방어", rate: 100, level: 10, desc: "자신의 통솔 +30. 매 턴 처음 피해를 받은 후 무작위 적군 2명이 받는 피해 10%(통솔 영향) 1턴 증가, 60% 확률로 공격자에게 2턴 무장 해제(일반 공격 불가) 부여." },
       { id: "heojeom", name: "허점 공략", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "전투 시작 후 4턴 동안 자신과 랜덤 우군 단일 목표가 받는 피해 29.9%(기본 26%, 5돌 보정) 감소." },
-      { id: "gyeongo", name: "견고한 방어", type: "액티브", tag: "방어", rate: 55, level: 9, desc: "적군 전체를 조롱(강제 일반 공격)하고 2턴 동안 자신이 받는 피해 28.33%(10Lv: 30%) 감소." },
+      { id: "gyeongo", name: "견고한 방어", type: "액티브", tag: "방어", rate: 55, level: 10, desc: "적군 전체를 조롱(강제 일반 공격)하고 2턴 동안 자신이 받는 피해 30% 감소." },
       { id: "cheonha", name: "천하무략", type: "액티브", tag: "문무", rate: 50, level: 10, desc: "2턴 동안 자신의 지력·무력 +20(2중첩). 랜덤 적군 2명에게 2턴 홍수(통솔 -20) 부여, 이미 홍수 상태면 100% 병기+책략 피해." },
       { id: "hwagong", name: "화공전술", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "전체 적군에게 80% 책략 피해 및 2턴 화공(지력 -15) 부여. 이후 소각 3회(랜덤 적 단일 80% 책략 피해)." },
-      { id: "bisang", name: "비상한 전략", type: "지휘", tag: "책략", rate: 100, level: 9, desc: "턴 시작 시 랜덤 적군 단일 목표에게 113.33%(10Lv: 120%) 책략 피해. 턴 수에 따라 매 턴 피해 10% 증가." },
+      { id: "bisang", name: "비상한 전략", type: "지휘", tag: "책략", rate: 100, level: 10, desc: "턴 시작 시 랜덤 적군 단일 목표에게 120% 책략 피해. 턴 수에 따라 매 턴 피해 10% 증가." },
       { id: "baekri", name: "백리의성", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "전투 시작 후 4턴 동안 전체 아군이 피해를 받기 직전 25%(통솔 영향) 확률로 방어 1스택 획득. 4번째 턴 시작 시 자신 통솔 +40, 전체 적군에게 2턴 홍수 부여." },
       { id: "jeonryeok", name: "전력 지원", type: "패시브", tag: "치유", rate: 100, level: 10, desc: "자신이 피해를 받기 직전 50% 확률로 우군 2명의 병력 회복(치유율 50%, 지력·통솔 영향)." },
       { id: "jeonjang", name: "전장 평정", type: "추격", tag: "병기", rate: 55, level: 10, desc: "일반 공격 후 2턴 동안 목표의 선공과 무력 24(무력 영향) 감소. 이후 디버프 상태를 보유한 적군 목표에게 180% 병기 피해." },
       { id: "pajuk", name: "파죽지세", type: "액티브", tag: "병기", rate: 50, level: 10, desc: "2턴 동안 자신의 회심 확률 20% 증가. 전체 적군에게 140% 병기 피해." },
-      { id: "toero", name: "퇴로 매복", type: "액티브", tag: "병기", rate: 50, level: 8, desc: "랜덤 적군 단일 목표에게 97.78% 병기 피해를 4회 발동. 발동 기간 동안 25% 회심 확률 적용." },
+      { id: "toero", name: "퇴로 매복", type: "액티브", tag: "병기", rate: 50, level: 10, desc: "랜덤 적군 단일 목표에게 110% 병기 피해를 4회 발동. 발동 기간 동안 25% 회심 확률 적용." },
       { id: "manin", name: "만인지적", type: "액티브", tag: "병기", rate: 55, level: 10, desc: "전체 적군에게 140% 병기 피해 및 2턴 위협(받는 피해 10%↑) 부여. 이미 위협 보유 시 30% 확률로 1턴 공포(액티브·일반공격 불가) 부여." },
-      { id: "palbang", name: "팔방전", type: "액티브", tag: "병기", rate: 55, level: 8, desc: "전체 적군에게 115.56% 병기 피해 및 2턴 위협(받는 피해 10%↑) 부여." },
+      { id: "palbang", name: "팔방전", type: "액티브", tag: "병기", rate: 55, level: 10, desc: "전체 적군에게 130% 병기 피해 및 2턴 위협(받는 피해 10%↑) 부여." },
       { id: "mae_eungsi", name: "매의 응시", type: "액티브", tag: "책략", rate: 100, level: 10, desc: "[사마의 고유] 포석으로 미보유 포진 상태 1종 획득(전투 종료까지 지속: 정신회복/방어1스택/책략피해+8%/묘책+15%/심리공격+10%/통솔+20/지력+20/간파+20%). 50%(지력 영향) 확률로 1회 재포석. 랜덤 적군 2명에게 50% 책략 피해(보유 포진 1종당 계수 +20%, 최대 8회). (1Lv 발동률 55%→10Lv 100%)" },
       { id: "hutnal", name: "훗날의 교훈", type: "지휘", tag: "책략", rate: 100, level: 10, desc: "매 턴 시작 시 랜덤 적군 2명에게 92.7%(1돌 보정, 누적 치유량 영향) 책략 피해. 매 턴 종료 시 전열 아군 병력 회복(치유율 51.5%, 지력 영향)." },
       { id: "simyeon", name: "심연의 잠룡", type: "지휘", tag: "문무", rate: 100, level: 10, desc: "전투 첫 3턴 동안 일반 공격 불가, 피해를 받을 때마다 무력·지력 중 최고 속성 +4(최대 8중첩). 4·6·8번째 턴 종료 시 전체 적군에게 각각 340%·380%·420% 피해(무력·지력 중 최고 속성 유형)." },
@@ -988,19 +988,19 @@
       { id: "powi", name: "포위의 허점", type: "액티브", tag: "책략", rate: 70, level: 10, desc: "[주준 고유] 2턴 동안 랜덤 적군 2명의 통솔 26(지력 영향) 탈취 후 자신과 통솔 최고 우군에게 균등 부여. 이후 180% 책략 피해(통솔 차이 추가 영향)." },
       { id: "jiryak", name: "지략 운용", type: "패시브", tag: "보조", rate: 100, level: 10, desc: "일반 공격 후 책략 피해 7% 증가(최대 5중첩). 책략 피해를 준 후 50% 확률로 랜덤 적군 단일 목표에게 일반 공격 1회 부여(매 턴 최대 1회)." },
       { id: "yongui", name: "용의주도", type: "추격", tag: "책략", rate: 75, level: 10, desc: "일반 공격 후 전체 적군에게 40% 책략 피해(매 턴 계수 +12%). 50%(지력 영향) 확률로 용의주도 1회 추가 발동(재발동 불가)." },
-      { id: "sinsok", name: "신속 출병", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "[황보숭 고유] 받는 피해 12.36%(1돌 보정, 통솔 영향) 감소. 매 턴 첫 피격 후 군령 +1(전체 아군 통솔 +25.75, 최대 10스택). 자신 통솔 +60마다 추가 +1. 최초 10스택 시 전체 적군에 267.8% 병기 피해(통솔 차이 영향)." },
+      { id: "sinsok", name: "신속 출병", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "[황보숭 고유] 받는 피해 12%(통솔 영향) 감소. 매 턴 첫 피격 후 군령 +1(전체 아군 통솔 +25, 최대 10스택). 자신 통솔 +60마다 추가 +1. 최초 10스택 시 전체 적군에 260% 병기 피해(통솔 차이 영향)." },
       { id: "sinche", name: "신체 개조", type: "패시브", tag: "보조", rate: 100, level: 10, desc: "턴 시작 시 주는 피해 10.6%(2돌 보정, 최대 3중첩, 전투 종료까지) 증가. 턴 행동 시 55% 확률로 개별 판정: 자신 병력 회복(치유율 212%, 최고 속성 영향) / 1턴 받는 피해 21.2% 감소." },
       { id: "cheonja", name: "천자 참칭", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[원술 고유] 전투 시작 후 4턴 동안 전체 아군 통솔 +80(통솔 영향, 매 턴 종료 시 -15). 4번째 턴 시작 시 통솔 최고 우군이 옥새 획득(피해 15%↑ 통솔 영향, 자신 행동 종료 시 전체 적군에게 160% 병기 피해)." },
       { id: "baekjeon", name: "백전불태", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "통솔/지력/무력이 가장 높은 아군 단일 목표가 피해를 받으면 60% 확률로 해당 속성 +7.64(3돌 보정, 최대 8중첩, 전투 종료까지). 동일 목표 중복 적용 가능." },
       { id: "gunung", name: "군웅 격돌", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[군 진영 3인 전용] 무력 최고 아군이 격돌 획득: 추격 전법 발동 후 주는 피해 +5%(최대 10중첩, 전투 종료까지) 및 병력 최저 아군 회복(치유율 80%, 지력 영향, 턴당 최대 3회). 액티브 전법 발동 시도마다 추격 발동률 +5%·추격 피해 +10%(최대 5중첩)." },
       { id: "ucheon", name: "우천의 흑운", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[좌자 고유] 전투 시작 시 운신 10스택 획득. 자신이 피해를 받으면 피해 20% 감소(지력·운신 스택 영향). 우군 2명의 액티브 전법 미발동 시 50%(지력 영향) 확률로 운신 1스택 소모해 재판정." },
       { id: "ilsim", name: "일심협력", type: "지휘", tag: "치유", rate: 100, level: 10, desc: "매 턴 행동 시 자신과 랜덤 우군 1명의 병력 회복(치유율 92.7%, 1돌 보정, 지력·통솔 영향)." },
-      { id: "jeonjaeng", name: "전쟁 종식", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "전투 시작 후 첫 3턴 동안 전체 아군이 턴 시작 시 72.8%(4돌 보정) 확률로 방어 1스택 획득." },
+      { id: "jeonjaeng", name: "전쟁 종식", type: "지휘", tag: "방어", rate: 100, level: 10, desc: "전투 시작 후 첫 3턴 동안 전체 아군이 턴 시작 시 65% 확률로 방어 1스택 획득." },
       { id: "jiryak_bangeo", name: "지략 방어", type: "액티브", tag: "보조", rate: 60, level: 10, desc: "[전풍 고유] 통솔 최고 아군에게 방어 1스택 및 2턴간 무력·지력·선공 +41.28(1돌 보정, 최고 속성 영향). 통솔 최저 적군에게 2턴간 무력·지력·선공 -41.28(최고 속성 영향)." },
       { id: "soksu", name: "속수무책", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "랜덤 적군 단일 목표에게 230%(5돌 보정) 책략 피해 및 1턴 침묵(액티브 전법 불가) 부여." },
-      { id: "yecheuk", name: "예측의 신", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "랜덤 적군 2명에게 190.8%(2돌 보정) 책략 피해 및 50% 확률로 1턴 침묵 부여." },
+      { id: "yecheuk", name: "예측의 신", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "랜덤 적군 2명에게 180% 책략 피해 및 50% 확률로 1턴 침묵 부여." },
       { id: "taepyeong", name: "태평의 여운", type: "지휘", tag: "책략", rate: 100, level: 10, desc: "[장녕 고유] 전체 아군의 액티브 전법 발동 성공 후 80%(턴 내 발동마다 -10%) 확률로 랜덤 적군 2명에게 140% 책략 피해. 적군이 요술 상태면 피해의 40%(지력 영향)만큼 병력 최저 아군 회복." },
-      { id: "heosil", name: "허실 간파", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "2턴 동안 랜덤 적군 2명의 지력·통솔 20.6(1돌 보정, 지력 영향) 탈취 및 144.2% 책략 피해." },
+      { id: "heosil", name: "허실 간파", type: "액티브", tag: "책략", rate: 45, level: 10, desc: "2턴 동안 랜덤 적군 2명의 지력·통솔 20(지력 영향) 탈취 및 140% 책략 피해." },
       { id: "hwangcheon", name: "황천의 선동", type: "액티브", tag: "책략", rate: 55, level: 10, desc: "적군 전체에 140% 책략 피해 및 2턴 요술 부여. 이미 요술 보유 시 1턴 동안 목표의 주는 피해 16% 감소." },
       { id: "junbi", name: "준비 완료", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "매 턴 시작 시 우군 2명의 주는 피해 7% 증가(중첩 가능, 전투 종료까지 지속)." },
       { id: "cheongnang", name: "청낭 치료", type: "액티브", tag: "치유", rate: 55, level: 10, desc: "병력이 가장 낮은 아군 단일 목표의 디버프 3종 제거 및 병력 회복(치유율 260%, 지력 영향)." },
@@ -1029,7 +1029,7 @@
       { id: "nanse_ganung", name: "난세의 간웅", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[조조 고유] 전투 시작 시 전체 아군 받는 피해 14%(1Lv 7%, 지력 영향) 감소 및 6%(1Lv 3%, 지력 영향) 회유·심리 공격 획득. 통솔 최고 아군이 피해를 받을 때마다 30%(1Lv 15%) 확률로 해당 아군 병력 회복(치유율 40%, 지력·통솔 영향)." },
       { id: "hwasoyeonyeong", name: "화소연영", type: "액티브", tag: "책략", rate: 60, level: 10, desc: "[육손 고유] 랜덤 적군 단일 목표에게 2턴 화공 부여. 이후 화공 보유 적군에게 2턴 연소 1스택 부여 및 220%(1Lv 110%) 책략 피해, 40%(지력 영향) 확률로 연소 1스택 추가 부여. (1Lv 발동률 33%→10Lv 60%)" },
       { id: "yuinjeon", name: "유인전", type: "패시브", tag: "책략", rate: 100, level: 10, desc: "[왕이 고유] 일반 공격 또는 추격 전법 발동 후 40%(1Lv 20%, 지력 영향) 확률로 랜덤 적군 2명에게 100%(1Lv 50%) 책략 피해 및 목표 받는 피해 4%(1Lv 2%, 지력 영향) 증가(최대 4중첩, 전투 종료까지)." },
-      { id: "gangryeol", name: "강렬", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "[하후돈 고유] 피해를 받은 후 41.2%(1돌 보정, 기본 40%) 확률로 공격자에게 82.4%(기본 80%, 통솔 추가 영향) 병기 피해 및 2턴 동안 목표가 주는 피해 30.9%(기본 30%) 감소." },
+      { id: "gangryeol", name: "강렬", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "[하후돈 고유] 피해를 받은 후 40% 확률로 공격자에게 80%(통솔 추가 영향) 병기 피해 및 2턴 동안 목표가 주는 피해 30% 감소." },
       { id: "pyewol", name: "폐월", type: "패시브", tag: "방어", rate: 100, level: 10, desc: "[초선 고유] 이성에게 받는 피해 30%(1Lv 15%, 최고 속성 영향) 감소. 매 턴 종료 시 무력 최고 우군 병기 피해 15%(1Lv 7.5%) 증가 및 이번 턴 초선에게 피해를 준 목표에게 통솔 무시 60%(1Lv 30%) 병기 피해(회심 불가)." },
       { id: "injae_deungyong", name: "인재 등용", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[순욱 고유] 전체 아군의 묘책 확률과 간파 25%(1Lv 12.5%, 지력 영향) 증가. 자신이 주는 회복 효과가 30%(1Lv 15%, 묘책 영향) 확률로 2배 발동." },
       { id: "beom_pohyo", name: "범의 포효", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "[관은병 고유] 매 턴 액티브 전법 첫 발동 후 40%(1Lv 20%, 무력·선공 영향) 확률로 랜덤 적군 2명에게 260%(1Lv 130%) 병기 피해 및 1턴 허약 부여." },
@@ -1037,7 +1037,7 @@
       { id: "baekseong", name: "백성과 함께", type: "지휘", tag: "치유", rate: 100, level: 10, desc: "[유비 고유] 전투 시작 시 전체 아군 통솔 +18(1Lv 9, 지력 영향). 매 턴 종료 시 전체 아군 병력 회복(치유율 100%, 지력 영향), 병력 최저 아군 디버프 1종 제거 및 추가 회복(치유율 90%, 지력 영향)." },
       { id: "wanbyeok_sagyeok", name: "완벽한 사격", type: "패시브", tag: "병기", rate: 100, level: 10, desc: "[태사자 고유] 자신 추격 발동률 +0.8%(1돌 보정). 매 턴 시작 시(및 일반공격 불가 시) 92%(1Lv 46%) 확률로 축력 1스택(최대 10스택) 획득, 일반 공격 성공 후 축력 전부 소모해 스택 수만큼 추가 일반 공격(무장 해제 무시)." },
       { id: "jungwon_tobeol", name: "중원 토벌", type: "지휘", tag: "문무", rate: 100, level: 10, desc: "[강유 고유] 매 턴 종료 시 1~3회 토벌(랜덤 적군 2명에게 40%(1Lv 20%) 병기+책략 피해). 전체 아군이 피해를 줄 때마다 현재 턴 토벌 계수 +5%(1Lv 2.5%, 최대 9회). 총 3회 토벌 후 병력 최저 적군 탈주병 생성(지력·무력 영향)." },
-      { id: "dunjeonryeong", name: "둔전령", type: "지휘", tag: "치유", rate: 100, level: 10, desc: "[등애 고유] 첫 3턴 동안 전체 적군·아군 주는 피해 36.06%(1돌 보정, 기본 35%) 감소. 매 턴 시작 시 전체 아군 받는 회복 효과 +10%(중첩 가능) 및 전체 아군 병력 회복(치유율 103%, 지력 영향)." },
+      { id: "dunjeonryeong", name: "둔전령", type: "지휘", tag: "치유", rate: 100, level: 10, desc: "[등애 고유] 첫 3턴 동안 전체 적군·아군 주는 피해 35% 감소. 매 턴 시작 시 전체 아군 받는 회복 효과 +10%(중첩 가능) 및 전체 아군 병력 회복(치유율 100%, 지력 영향)." },
       { id: "sasaeng_gyeolui", name: "사생결의", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[고순 고유] 아군이 5,000 병력 피해를 받을 때마다 아군 방패병이 50%(1Lv 25%, 통솔 영향) 확률로 주는 피해 +4%·받는 피해 -4%(최대 5중첩) 및 랜덤 적군 2명에게 100%(1Lv 50%) 병기 피해(목표 통솔 영향)." },
       { id: "seonbong_jeongsin", name: "선봉 정신", type: "지휘", tag: "보조", rate: 100, level: 10, desc: "[악진 고유] 전투 시작 시 자신과 랜덤 우군 1명(같은 열 우선) 선등 획득(선공 +30, 주는 피해 +14%·받는 피해 -14%, 선공 영향). 첫 2턴 동안 자신이 전열이면 선등 효과 30% 증가." },
       { id: "yongmaeng_hwasin", name: "용맹의 화신", type: "액티브", tag: "책략", rate: 60, level: 10, desc: "[정욱 고유] 랜덤 적군 단일 목표에게 탈주병 생성(지력 영향). 이후 해당 적군에게 360%(1Lv 180%) 책략 피해(목표가 전열이면 피해 계수 +80% 증가)." },
@@ -2335,10 +2335,39 @@
       }
     ];
 
-    const STORAGE_KEY = "samgukji_cheonha_sim_v93";
+    const STORAGE_KEY = "samgukji_cheonha_sim_v96";
     const USER_OWNED_KEY = "samgukji_user_owned_persist_v1";
 
     const UPDATE_LOGS = [
+      {
+        version: "v1.90",
+        date: "2026-11-29",
+        title: "전체 126종 전법 도감 전수 점검 및 0돌·만렙(Lv.10) 기준 정규화",
+        items: [
+          "과거 8·9레벨 스샷으로 등록돼 있던 5종 전법(압도적 승리·견고한 방어·비상한 전략·퇴로 매복·팔방전)을 0돌 만렙(Lv.10) 기준으로 정규화",
+          "과거 1~4돌 보정치가 원본에 섞여 있던 7종 전법(남방 수호·신속 출병·전쟁 종식·예측의 신·허실 간파·강렬·둔전령)을 0돌 기본치로 정규화해 도감 [0~5돌] 선택 시 중복 곱연산 제거",
+          "도감 환산 시 시스템 고정 수치(방어 70%~90%, 군량 고갈 회복 70%↓, 위협 받는 피해 10%↑, 병력 10% 초과, 이족 50% 추가, 통솔 +60마다 등)가 잘못 줄어들지 않도록 보호 규칙 강화"
+        ]
+      },
+      {
+        version: "v1.89",
+        date: "2026-11-29",
+        title: "전법 도감 Lv.1 발동률 연동 및 고정 수치(회유·괄호 메모) 오환산 수정",
+        items: [
+          "강철의 의지(1Lv 38.5%→10Lv 70%) 등 레벨에 따라 발동률이 변하는 전법은 도감 Lv.1/만렙 전환 시 우측 상단 발동률이 실제 레벨 수치로 연동 표시되도록 수정",
+          "(1Lv 발동률 38.5%→10Lv 70%) 및 (1Lv 110%) 같은 괄호 참고 메모에 중복 환산이 걸리던 버그 제거",
+          "강철의 의지 [회유 +20%]처럼 인게임에서 레벨·진급과 무관한 흰색 고정 수치가 잘못 축소되지 않도록 고정값 보호 처리"
+        ]
+      },
+      {
+        version: "v1.88",
+        date: "2026-11-29",
+        title: "전법 도감 스탯 수치(무력·지력·통솔·선공) 1레벨 환산 보완 및 진급(0~5돌) 보기 추가",
+        items: [
+          "전법 도감 Lv.1 전환 시 % 계수뿐 아니라 [무력·지력·통솔·선공·속성] 고정 스탯 증감 수치(예: 전장 평정 24 → 12)도 50% 선형 환산되도록 보완",
+          "전법 도감 상단에 [진급 0~5돌] 선택기 추가 (단계당 +3% 곱연산 반영 — 예: 전장 평정 Lv.1 2돌 = 12.72 / 95.4% 인게임 실측 완전 일치)"
+        ]
+      },
       {
         version: "v1.87",
         date: "2026-11-29",
@@ -7400,23 +7429,55 @@
       } else if (state.activeDbTab === "skills") {
         const skMode = state.dbSkillSort || "name";
         const skViewLv = state.dbSkillViewLevel === 1 ? 1 : 10;
-        const formatSkillDescForLevel = (sk, targetLv) => {
+        const skViewRank = Math.max(0, Math.min(5, Number(state.dbSkillViewRank) || 0));
+        const getSkillRateForLevel = (sk, targetLv) => {
+          const m = String(sk.desc || "").match(/\(1Lv\s*발동률\s*([\d.]+)%\s*→\s*10Lv\s*([\d.]+)%\)/);
+          if (m) return targetLv === 1 ? parseFloat(m[1]) : parseFloat(m[2]);
+          return sk.rate;
+        };
+        const formatSkillDescForLevel = (sk, targetLv, rankStep) => {
           const baseLv = Number(sk.level) || 10;
-          if (baseLv === targetLv) return sk.desc;
           const factor = (lv) => 0.5 + 0.5 * ((Math.max(1, Math.min(10, lv)) - 1) / 9);
-          const ratio = factor(targetLv) / factor(baseLv);
-          // 고정 확률(N% 확률)과 100% 고정 문구는 유지하고 피해·치유·버프·디버프 계수(%)를 선형 환산
-          return String(sk.desc || "").replace(/(\d+(?:\.\d+)?)%(?!\s*확률)/g, (m, numStr) => {
+          const ratio = (factor(targetLv) / factor(baseLv)) * (1 + rankStep * 0.03);
+          if (Math.abs(ratio - 1) < 1e-9) return sk.desc;
+          // 0) 괄호 참고 메모 (1Lv ...) 및 인게임 고정 수치(예: 강철의 의지 회유 +20%) 보호 토큰화
+          const protectedTokens = [];
+          const protect = (str, regex) => str.replace(regex, (m) => {
+            const idx = protectedTokens.push(m) - 1;
+            return `__PROT_${idx}__`;
+          });
+          let out = String(sk.desc || "");
+          out = protect(out, /\(1Lv[^)]*\)/g);
+          out = protect(out, /\(방어:[^)]*\)/g);
+          out = protect(out, /\(회복\s*\d+(?:\.\d+)?%↓\)/g);
+          out = protect(out, /\(받는\s*피해\s*\d+(?:\.\d+)?%↑\)/g);
+          out = protect(out, /현재\s*병력의\s*\d+(?:\.\d+)?%\s*(?:초과|미만|이하|이상)/g);
+          out = protect(out, /이족\s*\d+(?:\.\d+)?%\s*추가/g);
+          out = protect(out, /통솔\s*\+60마다/g);
+          if (sk.name === "강철의 의지") out = protect(out, /회유\s*\+?\d+(?:\.\d+)?%/g);
+          // 1) 피해·치유·버프·디버프 계수(%) 환산 (고정 확률 N% 확률 및 100% 제외)
+          out = out.replace(/(\d+(?:\.\d+)?)%(?!\s*확률)/g, (m, numStr) => {
             const v = parseFloat(numStr);
             if (!isFinite(v) || v === 100) return m;
             const scaled = Math.round(v * ratio * 100) / 100;
             return `${scaled}%`;
           });
+          // 2) 스탯 증감 수치(무력·지력·통솔·선공·속성 +N / N) 환산
+          out = out.replace(/((?:무력|지력|통솔|선공|속성|능력치)(?:[·,/및과와\s]*(?:무력|지력|통솔|선공|속성|능력치))*\s*[+\-]?)(\d+(?:\.\d+)?)(?!\s*[%턴명회중첩])/g, (m, prefix, numStr) => {
+            const v = parseFloat(numStr);
+            if (!isFinite(v)) return m;
+            const scaled = Math.round(v * ratio * 100) / 100;
+            return `${prefix}${scaled}`;
+          });
+          // 보호 토큰 복원
+          out = out.replace(/__PROT_(\d+)__/g, (_, i) => protectedTokens[Number(i)]);
+          return out;
         };
         const renderSkillCard = (sk) => {
           const cat = getSkillCategory(sk.name);
           const meta = SKILL_CAT_META[cat];
-          const shownDesc = formatSkillDescForLevel(sk, skViewLv);
+          const shownDesc = formatSkillDescForLevel(sk, skViewLv, skViewRank);
+          const shownRate = getSkillRateForLevel(sk, skViewLv);
           return `
             <div class="db-item panel p-3.5 flex items-start gap-3 ${meta.cardCls}">
               ${getSkillIconHtml(sk.name, sk, 42)}
@@ -7427,9 +7488,9 @@
                   <span class="font-bold text-sm" style="color:${meta.colorHex}">${sk.name}</span>
                   <span class="px-1.5 py-0.5 text-[10px] rounded badge-type-${sk.type}">${sk.type}</span>
                   <span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300">${sk.tag}</span>
-                  <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">${skViewLv === 10 ? "Lv.10 만렙" : "Lv.1"}</span>
+                  <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">${skViewLv === 10 ? "Lv.10 만렙" : "Lv.1"}${skViewRank > 0 ? ` · ${skViewRank}돌` : ""}</span>
                 </div>
-                <span class="text-xs text-slate-400 shrink-0">발동률 ${sk.rate}%</span>
+                <span class="text-xs text-slate-400 shrink-0">발동률 ${shownRate}%</span>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">${shownDesc}</p>
               </div>
@@ -7484,6 +7545,9 @@
                   <button type="button" class="db-sk-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${skViewLv === 1 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="1">Lv.1</button>
                   <button type="button" class="db-sk-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${skViewLv === 10 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="10">만렙 (Lv.10)</button>
                 </div>
+                <select id="dbSkillRankSel" class="form-select !w-auto !py-1 !text-xs" title="전법 진급(곡옥) 단계별 +3% 곱연산 반영">
+                  ${[0,1,2,3,4,5].map(r => `<option value="${r}" ${skViewRank === r ? "selected" : ""}>${r}돌${r > 0 ? ` (+${r * 3}%)` : " (기본)"}</option>`).join("")}
+                </select>
               </div>
               <select id="sortDbSkill" class="form-select !w-auto !py-1.5 !text-xs">
                 <option value="name" ${skMode === "name" ? "selected" : ""}>정렬: 이름순 (가나다)</option>
@@ -7501,6 +7565,12 @@
           renderDatabase();
           applyDbSearchFilter();
         }));
+        const dbSkRank = document.getElementById("dbSkillRankSel");
+        if (dbSkRank) dbSkRank.addEventListener("change", e => {
+          state.dbSkillViewRank = Math.max(0, Math.min(5, Number(e.target.value) || 0));
+          renderDatabase();
+          applyDbSearchFilter();
+        });
       } else if (state.activeDbTab === "formations") {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
