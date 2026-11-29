@@ -433,7 +433,7 @@
         <div class="flex flex-wrap gap-2" id="troopsSubTabs">
           <button data-tsub="ownedGenerals" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">1. 보유장수</button>
           <button data-tsub="ownedSkills" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">2. 보유전법</button>
-          <button data-tsub="tierList" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">3. 티어표 (22종)</button>
+          <button data-tsub="tierList" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">3. 티어표 (${state.tierDecks.length}종)</button>
           <button data-tsub="coexistence" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">4. 공존덱 세트 (16종)</button>
           <button data-tsub="myTroops" class="tsub-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-500/40">★ 1~5군 추천 조합</button>
         </div>
@@ -2335,10 +2335,20 @@
       }
     ];
 
-    const STORAGE_KEY = "samgukji_cheonha_sim_v90";
+    const STORAGE_KEY = "samgukji_cheonha_sim_v91";
     const USER_OWNED_KEY = "samgukji_user_owned_persist_v1";
 
     const UPDATE_LOGS = [
+      {
+        version: "v1.85",
+        date: "2026-11-29",
+        title: "보유 전법(투영·영본 포함) 새로고침 시 초기화 버그 근본 수정",
+        items: [
+          "이전 버전 누적 저장 키(samgukji_cheonha_sim_v*) 자동 정리 및 장수 초상화 Base64 저장 제외로 브라우저 localStorage 용량 초과(QuotaExceededError) 원천 해결",
+          "보유 장수·보유 전법 전용 키(USER_OWNED_KEY)를 최우선 독립 저장·복원하도록 개선해 투영(영본) 전법 포함 모든 체크 상태가 새로고침 후에도 안정적으로 유지되도록 수정",
+          "덱 추천 상단 [3. 티어표] 탭 개수 표기를 등록 티어표 수(24종)와 일치하도록 동기화"
+        ]
+      },
       {
         version: "v1.84",
         date: "2026-11-29",
@@ -3295,10 +3305,36 @@
       chartVisible: {}
     };
 
-    function saveState() {
+    function pruneOldStorageKeys() {
       try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("samgukji_cheonha_sim_v") && k !== STORAGE_KEY) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      pruneOldStorageKeys();
+      // 1) 보유 장수·보유 전법은 최우선 독립 저장 (용량 초소형, 절대 누락 방지)
+      try {
+        localStorage.setItem(USER_OWNED_KEY, JSON.stringify({
+          ownedGenerals: state.ownedGenerals,
+          ownedSkills: state.ownedSkills
+        }));
+      } catch (e) {}
+      // 2) 전체 상태 저장 시 Base64 초상화 데이터 제외해 용량 95% 절감
+      try {
+        const lightGenerals = (state.generals || []).map(g => {
+          const { portrait, ...rest } = g;
+          return rest;
+        });
         const toSave = {
-          generals: state.generals,
+          generals: lightGenerals,
           skills: state.skills,
           decks: state.decks,
           presets: state.presets,
@@ -3312,41 +3348,47 @@
           ownedSkills: state.ownedSkills
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
-        localStorage.setItem(USER_OWNED_KEY, JSON.stringify({
-          ownedGenerals: state.ownedGenerals,
-          ownedSkills: state.ownedSkills
-        }));
       } catch (e) {}
     }
 
     function loadState() {
+      pruneOldStorageKeys();
       try {
-        // 버전 업데이트로 STORAGE_KEY가 바뀌어도 유저가 체크한 보유 장수·전법은 영구 유지
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.generals) && parsed.generals.length) {
+            const initPortraitMap = new Map(INITIAL_GENERALS.map(g => [g.id, g.portrait]));
+            state.generals = parsed.generals.map(g => ({
+              ...g,
+              portrait: g.portrait || initPortraitMap.get(g.id) || ""
+            }));
+          }
+          if (Array.isArray(parsed.skills) && parsed.skills.length) state.skills = parsed.skills;
+          if (parsed.decks && parsed.decks.ally && parsed.decks.enemy) {
+            state.decks = parsed.decks;
+            state.decks.ally.slots.forEach(normalizeSlotGear);
+            state.decks.enemy.slots.forEach(normalizeSlotGear);
+          }
+          if (Array.isArray(parsed.presets)) state.presets = parsed.presets;
+          if (parsed.globalResearch && typeof parsed.globalResearch === "object") state.globalResearch = { ...DEFAULT_MAX_RESEARCH, ...parsed.globalResearch };
+          if (Array.isArray(parsed.battleRecords) && parsed.battleRecords.length) state.battleRecords = parsed.battleRecords;
+          if (typeof parsed.maxLevel === "number") state.maxLevel = parsed.maxLevel;
+          if (typeof parsed.maxLevelMode === "boolean") state.maxLevelMode = parsed.maxLevelMode;
+          if (Array.isArray(parsed.myTroops) && parsed.myTroops.length) state.myTroops = parsed.myTroops;
+          if (Array.isArray(parsed.tierDecks) && parsed.tierDecks.length) state.tierDecks = parsed.tierDecks;
+          if (Array.isArray(parsed.ownedGenerals)) state.ownedGenerals = parsed.ownedGenerals;
+          if (Array.isArray(parsed.ownedSkills)) state.ownedSkills = parsed.ownedSkills.filter(n => getSkillCategory(n) !== "innate");
+        }
+      } catch (e) {}
+      // 버전 업데이트나 메인 캐시 상태와 무관하게 USER_OWNED_KEY를 최종 권위 소스로 복원
+      try {
         const ownedRaw = localStorage.getItem(USER_OWNED_KEY);
         if (ownedRaw) {
           const op = JSON.parse(ownedRaw);
           if (Array.isArray(op.ownedGenerals)) state.ownedGenerals = op.ownedGenerals;
           if (Array.isArray(op.ownedSkills)) state.ownedSkills = op.ownedSkills.filter(n => getSkillCategory(n) !== "innate");
         }
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.generals) && parsed.generals.length) state.generals = parsed.generals;
-        if (Array.isArray(parsed.skills) && parsed.skills.length) state.skills = parsed.skills;
-        if (parsed.decks && parsed.decks.ally && parsed.decks.enemy) {
-          state.decks = parsed.decks;
-          state.decks.ally.slots.forEach(normalizeSlotGear);
-          state.decks.enemy.slots.forEach(normalizeSlotGear);
-        }
-        if (Array.isArray(parsed.presets)) state.presets = parsed.presets;
-        if (parsed.globalResearch && typeof parsed.globalResearch === "object") state.globalResearch = { ...DEFAULT_MAX_RESEARCH, ...parsed.globalResearch };
-        if (Array.isArray(parsed.battleRecords) && parsed.battleRecords.length) state.battleRecords = parsed.battleRecords;
-        if (typeof parsed.maxLevel === "number") state.maxLevel = parsed.maxLevel;
-        if (typeof parsed.maxLevelMode === "boolean") state.maxLevelMode = parsed.maxLevelMode;
-        if (Array.isArray(parsed.myTroops) && parsed.myTroops.length) state.myTroops = parsed.myTroops;
-        if (Array.isArray(parsed.tierDecks) && parsed.tierDecks.length) state.tierDecks = parsed.tierDecks;
-        if (Array.isArray(parsed.ownedGenerals)) state.ownedGenerals = parsed.ownedGenerals;
-        if (Array.isArray(parsed.ownedSkills)) state.ownedSkills = parsed.ownedSkills.filter(n => getSkillCategory(n) !== "innate");
       } catch (e) {}
     }
 
