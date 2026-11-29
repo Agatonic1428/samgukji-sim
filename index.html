@@ -2335,10 +2335,19 @@
       }
     ];
 
-    const STORAGE_KEY = "samgukji_cheonha_sim_v92";
+    const STORAGE_KEY = "samgukji_cheonha_sim_v93";
     const USER_OWNED_KEY = "samgukji_user_owned_persist_v1";
 
     const UPDATE_LOGS = [
+      {
+        version: "v1.87",
+        date: "2026-11-29",
+        title: "도감/데이터 장수(5렙·만렙) 및 전법(1렙·만렙) 전환 보기 추가",
+        items: [
+          "도감/데이터 → 장수 탭 상단에 [Lv.5] / [만렙 (Lv.50)] 전환 토글 추가 (선택 레벨 기준으로 모든 장수 스탯 계산 및 정렬 연동)",
+          "도감/데이터 → 전법 탭 상단에 [Lv.1] / [만렙 (Lv.10)] 전환 토글 추가 (인게임 1레벨=만렙 50% 선형 공식 기준 계수 환산 표시)"
+        ]
+      },
       {
         version: "v1.86",
         date: "2026-11-29",
@@ -7282,8 +7291,20 @@
 
       if (state.activeDbTab === "generals") {
         const gMode = state.dbGenSort || "name";
-        const sortedGens = sortGeneralsList(state.generals, gMode);
-        const renderGenCard = (g) => `
+        const gViewLv = state.dbGenViewLevel === 5 ? 5 : 50;
+        const scaledGenerals = state.generals.map(g => ({ ...g, _viewStats: getStatsAtLevel(g, gViewLv) }));
+        const sortedGens = [...scaledGenerals].sort((a, b) => {
+          if (gMode === "faction") return (FAC_ORDER[a.faction] || 9) - (FAC_ORDER[b.faction] || 9) || koCmp(a.name, b.name);
+          if (gMode === "troop") return (TROOP_ORDER[a.troopType] || 9) - (TROOP_ORDER[b.troopType] || 9) || koCmp(a.name, b.name);
+          if (gMode === "force") return (b._viewStats.force - a._viewStats.force) || koCmp(a.name, b.name);
+          if (gMode === "intel") return (b._viewStats.intel - a._viewStats.intel) || koCmp(a.name, b.name);
+          if (gMode === "command") return (b._viewStats.command - a._viewStats.command) || koCmp(a.name, b.name);
+          if (gMode === "speed") return (b._viewStats.speed - a._viewStats.speed) || koCmp(a.name, b.name);
+          return koCmp(a.name, b.name);
+        });
+        const renderGenCard = (g) => {
+          const vs = g._viewStats;
+          return `
               <div class="db-item panel p-4 space-y-3">
                 <div class="flex items-center gap-3">
                   <img src="${g.portrait}" alt="${g.name}" class="w-14 h-14 rounded-xl object-cover border border-amber-400/50" />
@@ -7293,18 +7314,19 @@
                       <span class="font-bold text-base text-amber-200">${g.name}</span>
                       <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">${g.grade}</span>
                     </div>
-                    <div class="text-xs text-slate-400 mt-0.5">${g.troopType} · ${g.role} · 추천 ${g.recPos} · Lv.${g.level}</div>
+                    <div class="text-xs text-slate-400 mt-0.5">${g.troopType} · ${g.role} · 추천 ${g.recPos} · <span class="text-amber-300 font-semibold">${gViewLv === 50 ? "Lv.50 (만렙)" : "Lv.5"}</span></div>
                   </div>
                 </div>
                 <div class="grid grid-cols-4 gap-2 text-center bg-slate-900/70 p-2 rounded-lg text-xs">
-                  <div><div class="text-[10px] text-slate-400">무력</div><div class="font-bold text-rose-300">${g.stats.force}</div><div class="text-[10px] text-slate-500">+${g.growth.force}</div></div>
-                  <div><div class="text-[10px] text-slate-400">지력</div><div class="font-bold text-sky-300">${g.stats.intel}</div><div class="text-[10px] text-slate-500">+${g.growth.intel}</div></div>
-                  <div><div class="text-[10px] text-slate-400">통솔</div><div class="font-bold text-emerald-300">${g.stats.command}</div><div class="text-[10px] text-slate-500">+${g.growth.command}</div></div>
-                  <div><div class="text-[10px] text-slate-400">선공</div><div class="font-bold text-amber-300">${g.stats.speed}</div><div class="text-[10px] text-slate-500">+${g.growth.speed}</div></div>
+                  <div><div class="text-[10px] text-slate-400">무력</div><div class="font-bold text-rose-300">${vs.force}</div><div class="text-[10px] text-slate-500">+${g.growth.force}</div></div>
+                  <div><div class="text-[10px] text-slate-400">지력</div><div class="font-bold text-sky-300">${vs.intel}</div><div class="text-[10px] text-slate-500">+${g.growth.intel}</div></div>
+                  <div><div class="text-[10px] text-slate-400">통솔</div><div class="font-bold text-emerald-300">${vs.command}</div><div class="text-[10px] text-slate-500">+${g.growth.command}</div></div>
+                  <div><div class="text-[10px] text-slate-400">선공</div><div class="font-bold text-amber-300">${vs.speed}</div><div class="text-[10px] text-slate-500">+${g.growth.speed}</div></div>
                 </div>
                 <div class="text-xs text-slate-300">고유 전법: <strong class="text-amber-200">${(getSkill(g.innateSkill) || {}).name || "-"}</strong></div>
               </div>
             `;
+        };
         let genBodyHtml = "";
         if (gMode === "faction") {
           const facMeta = [
@@ -7349,7 +7371,13 @@
         }
         container.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs text-slate-400">등록 장수 총 <strong class="text-amber-300">${sortedGens.length}명</strong></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400">등록 장수 총 <strong class="text-amber-300">${sortedGens.length}명</strong></span>
+              <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-xs">
+                <button type="button" class="db-gen-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${gViewLv === 5 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="5">Lv.5</button>
+                <button type="button" class="db-gen-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${gViewLv === 50 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="50">만렙 (Lv.50)</button>
+              </div>
+            </div>
             <select id="sortDbGen" class="form-select !w-auto !py-1.5 !text-xs">
               <option value="name" ${gMode === "name" ? "selected" : ""}>정렬: 이름순 (가나다)</option>
               <option value="faction" ${gMode === "faction" ? "selected" : ""}>정렬: 나라(진영)순</option>
@@ -7363,12 +7391,32 @@
           ${genBodyHtml}
         `;
         const sDbG = document.getElementById("sortDbGen");
-        if (sDbG) sDbG.addEventListener("change", e => { state.dbGenSort = e.target.value; renderDatabase(); });
+        if (sDbG) sDbG.addEventListener("change", e => { state.dbGenSort = e.target.value; renderDatabase(); applyDbSearchFilter(); });
+        container.querySelectorAll(".db-gen-lv-btn").forEach(btn => btn.addEventListener("click", () => {
+          state.dbGenViewLevel = Number(btn.dataset.lv) === 5 ? 5 : 50;
+          renderDatabase();
+          applyDbSearchFilter();
+        }));
       } else if (state.activeDbTab === "skills") {
         const skMode = state.dbSkillSort || "name";
+        const skViewLv = state.dbSkillViewLevel === 1 ? 1 : 10;
+        const formatSkillDescForLevel = (sk, targetLv) => {
+          const baseLv = Number(sk.level) || 10;
+          if (baseLv === targetLv) return sk.desc;
+          const factor = (lv) => 0.5 + 0.5 * ((Math.max(1, Math.min(10, lv)) - 1) / 9);
+          const ratio = factor(targetLv) / factor(baseLv);
+          // 고정 확률(N% 확률)과 100% 고정 문구는 유지하고 피해·치유·버프·디버프 계수(%)를 선형 환산
+          return String(sk.desc || "").replace(/(\d+(?:\.\d+)?)%(?!\s*확률)/g, (m, numStr) => {
+            const v = parseFloat(numStr);
+            if (!isFinite(v) || v === 100) return m;
+            const scaled = Math.round(v * ratio * 100) / 100;
+            return `${scaled}%`;
+          });
+        };
         const renderSkillCard = (sk) => {
           const cat = getSkillCategory(sk.name);
           const meta = SKILL_CAT_META[cat];
+          const shownDesc = formatSkillDescForLevel(sk, skViewLv);
           return `
             <div class="db-item panel p-3.5 flex items-start gap-3 ${meta.cardCls}">
               ${getSkillIconHtml(sk.name, sk, 42)}
@@ -7379,10 +7427,11 @@
                   <span class="font-bold text-sm" style="color:${meta.colorHex}">${sk.name}</span>
                   <span class="px-1.5 py-0.5 text-[10px] rounded badge-type-${sk.type}">${sk.type}</span>
                   <span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300">${sk.tag}</span>
+                  <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">${skViewLv === 10 ? "Lv.10 만렙" : "Lv.1"}</span>
                 </div>
                 <span class="text-xs text-slate-400 shrink-0">발동률 ${sk.rate}%</span>
               </div>
-              <p class="text-xs text-slate-300 leading-relaxed">${sk.desc}</p>
+              <p class="text-xs text-slate-300 leading-relaxed">${shownDesc}</p>
               </div>
             </div>
           `;
@@ -7429,7 +7478,13 @@
         container.innerHTML = `
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-400">등록 전법 총 <strong class="text-amber-300">${state.skills.length}종</strong></span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-slate-400">등록 전법 총 <strong class="text-amber-300">${state.skills.length}종</strong></span>
+                <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-xs">
+                  <button type="button" class="db-sk-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${skViewLv === 1 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="1">Lv.1</button>
+                  <button type="button" class="db-sk-lv-btn px-2.5 py-1 rounded-md font-semibold transition ${skViewLv === 10 ? "bg-amber-500/25 text-amber-200 border border-amber-400/50" : "text-slate-400 hover:text-slate-200"}" data-lv="10">만렙 (Lv.10)</button>
+                </div>
+              </div>
               <select id="sortDbSkill" class="form-select !w-auto !py-1.5 !text-xs">
                 <option value="name" ${skMode === "name" ? "selected" : ""}>정렬: 이름순 (가나다)</option>
                 <option value="category" ${skMode === "category" ? "selected" : ""}>정렬: 분류별 (고유·진영·영본·일반)</option>
@@ -7440,7 +7495,12 @@
           </div>
         `;
         const sDbS = document.getElementById("sortDbSkill");
-        if (sDbS) sDbS.addEventListener("change", e => { state.dbSkillSort = e.target.value; renderDatabase(); });
+        if (sDbS) sDbS.addEventListener("change", e => { state.dbSkillSort = e.target.value; renderDatabase(); applyDbSearchFilter(); });
+        container.querySelectorAll(".db-sk-lv-btn").forEach(btn => btn.addEventListener("click", () => {
+          state.dbSkillViewLevel = Number(btn.dataset.lv) === 1 ? 1 : 10;
+          renderDatabase();
+          applyDbSearchFilter();
+        }));
       } else if (state.activeDbTab === "formations") {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
