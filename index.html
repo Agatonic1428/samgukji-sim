@@ -1103,6 +1103,36 @@
     const FACTION_SKILL_NAMES = new Set([
       "군웅 격돌", "촉의 의지", "위의 출정", "오의 불길"
     ]);
+    function getRecommendedStatNote(member, deckObj) {
+      if (!member) return "";
+      if (member.statNote) return member.statNote;
+      const mName = member.name || "";
+      const deckNames = new Set(((deckObj && deckObj.members) || []).map(x => x.name));
+      const allTiers = (typeof state !== "undefined" && state.tierDecks) ? state.tierDecks : INITIAL_TIER_DECKS;
+      if (deckNames.size >= 2) {
+        for (const td of allTiers) {
+          const tdNames = (td.members || []).map(x => x.name);
+          if (tdNames.length === deckNames.size && tdNames.every(n => deckNames.has(n))) {
+            const hit = (td.members || []).find(x => x.name === mName && x.statNote);
+            if (hit) return hit.statNote;
+          }
+        }
+      }
+      for (const td of allTiers) {
+        const hit = (td.members || []).find(x => x.name === mName && x.statNote);
+        if (hit) return hit.statNote;
+      }
+      const gens = (typeof state !== "undefined" && state.generals) ? state.generals : INITIAL_GENERALS;
+      const g = gens.find(x => x.name === mName);
+      if (g && g.stats) {
+        const { force, intel, command } = g.stats;
+        if (force >= intel && force >= command) return "무력";
+        if (intel >= command) return "지력";
+        return "통솔";
+      }
+      return "";
+    }
+
     function getSkillCategory(name) {
       if (name && name.includes("(영본)")) return "variant";
       const n = (name || "").trim();
@@ -2336,10 +2366,20 @@
       }
     ];
 
-    const STORAGE_KEY = "samgukji_cheonha_sim_v97";
+    const STORAGE_KEY = "samgukji_cheonha_sim_v98";
     const USER_OWNED_KEY = "samgukji_user_owned_persist_v1";
 
     const UPDATE_LOGS = [
+      {
+        version: "v1.92",
+        date: "2026-12-01",
+        title: "1~5군 추천 조합·티어표·공존덱 세트 전체에 장수별 추천 스탯 투자 표기 추가",
+        items: [
+          "1~5군 추천 조합(자동 추천 및 기본 편성) 각 장수 카드에 추천 스탯 투자(무력·지력·통솔·선공 및 세부 속도/통솔 조건) 표시 추가",
+          "4. 공존덱 세트의 모든 부대 장수 카드에도 대응 티어표 기준 추천 스탯 투자 표기 자동 연동",
+          "3. 티어표의 스탯 투자 표기를 강조 스타일로 통일해 한눈에 스탯 배분 확인 가능"
+        ]
+      },
       {
         version: "v1.91",
         date: "2026-11-30",
@@ -7942,6 +7982,7 @@
                               </div>
                             </div>
                           </div>
+                          ${(() => { const sn = getRecommendedStatNote(m, tr); return sn ? `<div class="text-[10px] text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-md px-2 py-1">스탯: <span class="text-rose-300 font-semibold">${sn}</span></div>` : ""; })()}
                           <div class="space-y-1">
                             <div class="text-[10px] text-slate-400">전법</div>
                             <div class="flex flex-wrap gap-1">
@@ -8416,7 +8457,7 @@
                                 }).join("")}
                               </div>
                             </div>
-                            ${(m.statNote || m.equipNote) ? `<div class="text-[10px] text-slate-400 space-y-0.5">${m.statNote ? `<div>스탯: <span class="text-rose-300">${m.statNote}</span></div>` : ""}${m.equipNote ? `<div>장비: <span class="text-slate-200">${m.equipNote}</span></div>` : ""}</div>` : ""}
+                            ${(() => { const sn = getRecommendedStatNote(m, td); return (sn || m.equipNote) ? `<div class="text-[10px] text-slate-400 space-y-0.5">${sn ? `<div>스탯: <span class="text-rose-300 font-semibold">${sn}</span></div>` : ""}${m.equipNote ? `<div>장비: <span class="text-slate-200">${m.equipNote}</span></div>` : ""}</div>` : ""; })()}
                             <div class="space-y-1">
                               <div class="text-[10px] text-slate-400">추천 병법</div>
                               <div class="flex flex-wrap gap-1">
@@ -8979,6 +9020,7 @@
                                     return `<span class="px-1.5 py-0.2 rounded text-[10px] border bg-slate-800 text-emerald-200 border-emerald-500/30">${sk}</span>`;
                                   }).join("")}
                                 </div>
+                                ${(() => { const sn = getRecommendedStatNote(m, dk); return sn ? `<div class="text-[10px] text-slate-400 mt-1">스탯: <span class="text-rose-300 font-semibold">${sn}</span></div>` : ""; })()}
                               </div>
                             `;
                           }).join("")}
